@@ -20,7 +20,7 @@ Use these OpenClaw tool names instead of raw REST calls:
 | `myn_household` | members, invite, chores, chore_schedule, chore_complete | `/api/v1/households/*, /api/v2/chores/*` | [references/household-api.md](references/household-api.md) |
 | `myn_projects` | list, get, create, move_task | `/api/project/*` | [references/projects-api.md](references/projects-api.md) |
 | `myn_planning` | plan, schedule_all, reschedule | `/planning/*` | [references/planning-api.md](references/planning-api.md) |
-| `myn_ynab` | budget_overview, category_balance, list_categories, account_balances, set_budget_amount, set_category_goal, goal_progress, budget_months, search_payees, create_transaction, create_transactions_bulk, list_transactions, update_transaction, delete_transaction, split_transaction, scheduled_transactions, create_scheduled_transaction, update_scheduled_transaction, delete_scheduled_transaction, subscriptions, upcoming_bills, spending_insights, payee_analysis, spending_trends, net_worth, debt_tracking, create_category_group, create_category, rename_category, move_category, rename_category_group, connection_status | `/api/v1/ynab/*` | [references/ynab-api.md](references/ynab-api.md) |
+| `myn_ynab` (read-only) | budget_overview, category_balance, list_categories, account_balances, goal_progress, budget_months, search_payees, list_transactions, scheduled_transactions, subscriptions, upcoming_bills, spending_insights, payee_analysis, spending_trends, net_worth, debt_tracking, connection_status | `/api/v1/ynab/*` | [references/ynab-api.md](references/ynab-api.md) |
 | `myn_a2a_pairing` | redeem_invite, ping, send_message, get_agent_card | `/api/v1/agent/*, /a2a/*` | N/A |
 
 ## Quick Reference

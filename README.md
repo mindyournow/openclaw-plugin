@@ -257,23 +257,20 @@ action: plan | schedule_all | reschedule
 ```
 
 ### myn_ynab
-YNAB budget management with full read/write access.
+YNAB budget reads, read-only. The MYN backend accepts YNAB changes only from the signed-in app, so an API key cannot write to YNAB: budgeting, transactions, scheduled transactions, goals and categories are changed in the Mind Your Now app.
 
 ```yaml
 # Budget & accounts
-action: budget_overview | category_balance | list_categories | account_balances | set_budget_amount | set_category_goal | goal_progress | budget_months | search_payees
+action: budget_overview | category_balance | list_categories | account_balances | goal_progress | budget_months | search_payees
 
 # Transactions
-action: create_transaction | create_transactions_bulk | list_transactions | update_transaction | delete_transaction | split_transaction
+action: list_transactions
 
 # Scheduled transactions & subscriptions
-action: scheduled_transactions | create_scheduled_transaction | update_scheduled_transaction | delete_scheduled_transaction | subscriptions | upcoming_bills
+action: scheduled_transactions | subscriptions | upcoming_bills
 
 # Analytics
 action: spending_insights | payee_analysis | spending_trends | net_worth | debt_tracking
-
-# Category management
-action: create_category_group | create_category | rename_category | move_category | rename_category_group
 
 # Connection
 action: connection_status
@@ -284,19 +281,16 @@ action: connection_status
 # Check budget overview
 action: budget_overview
 
-# Create a transaction
-action: create_transaction
-accountId: "account-uuid"
-payeeName: "Grocery Store"
-amount: -45.50
-categoryName: "Groceries"
+# List transactions since a date
+action: list_transactions
+date: "2026-12-01"
 
 # Get spending insights
 action: spending_insights
 months: 3
 ```
 
-Amounts are in dollars (negative for expenses). Categories are resolved by name via fuzzy match. `categoryName` is required for all non-transfer transactions.
+Amounts are shown in dollars (negative for expenses). Categories are matched by name (fuzzy match).
 
 ### myn_a2a_pairing
 Pair OpenClaw with MYN/Kaia via the A2A (Agent-to-Agent) protocol.
