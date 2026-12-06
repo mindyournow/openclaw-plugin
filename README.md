@@ -50,6 +50,22 @@ plugins:
 2. Go to Settings → API Keys
 3. Generate a new key with `AGENT_FULL` scope
 
+## Sign in without an API key (MCP)
+
+The plugin's 14 `myn_*` tools always use an API key. OpenClaw can also connect to the Mind Your Now MCP server, `https://api.mindyournow.com/mcp`, with no API key. That is a separate connection with its own tools, and OpenClaw signs in to it with a device code.
+
+The quickest way is **Settings → Connect a bot** in Mind Your Now: choose OpenClaw, then paste the prompt it makes into OpenClaw. The prompt carries a one-time connect code, so OpenClaw does every step itself. The Bots Together recipe [OpenClaw to Mind Your Now](https://botstogether.overdeck.ai/recipes/openclaw-to-mind-your-now/) gives the same steps without a connect code.
+
+What you see:
+
+1. Following the prompt, OpenClaw registers a client, asks `POST /api/mcp/oauth/device/authorize` for a code, and shows you a link. The code works for 30 minutes.
+2. If OpenClaw names your account, by sending `login_hint` (an email of your account or a connect code) with that request, Mind Your Now sends a push to each of your devices and puts an approval card in your notifications: "OpenClaw wants to connect to your tasks", with the code. Approve on the card only if OpenClaw shows the same code.
+3. If OpenClaw names no account, the link is the only step: open it, check that the code matches, and approve.
+4. If you deny, OpenClaw's token request answers `access_denied` and the sign-in stops.
+5. When OpenClaw collects its tokens, you get a card and a push: "OpenClaw is now connected". This happens for every device sign-in, with or without a named account. If it was not you, remove the bot in **Settings → Integrations**.
+
+The prompt also has OpenClaw register the server with `openclaw mcp set mind-your-now`, keep its refresh token in `~/.openclaw/mind-your-now.json` with file mode 600, and get a new access token when a call answers 401.
+
 ## Tools Reference
 
 ### myn_tasks
